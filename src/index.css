@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Local font faces for PF DIN */
+@font-face {
+  font-family: 'PF DIN Comp Std';
+  src: url('/fonts/PFDINTextCompStd-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PF DIN Text Comp Std';
+  src: url('/fonts/PFDINTextCompStd-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Typography CSS variables with sane defaults; updated at runtime from Figma tokens */
+:root {
+  --header-font-family: 'PF DIN Comp Std', 'PF DIN Text Comp Std', Inter, sans-serif;
+  --h1-size: 28px;
+  --h1-line-height: 32px;
+  --h1-weight: 600;
+  --h1-letter-spacing: 0.64px;
+
+  --h2-size: 20px;
+  --h2-line-height: 28px;
+  --h2-weight: 500;
+  --h2-letter-spacing: 0.48px;
+
+  --h3-size: 16px;
+  --h3-line-height: 20px;
+  --h3-weight: 500;
+  --h3-letter-spacing: 0.64px;
+
+  /* Colors from Figma variables (defaults; can be updated at runtime) */
+  --surface-primary-active: #E6EFF9; /* surface-primary-active */
+  --brand-blue: #075DC6; /* Button/Blue (Default) */
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3 {
+  font-family: var(--header-font-family);
+  text-transform: none;
+}
+
+h1 {
+  font-size: var(--h1-size);
+  line-height: var(--h1-line-height);
+  font-weight: var(--h1-weight);
+  letter-spacing: var(--h1-letter-spacing);
+}
+
+h2 {
+  font-size: var(--h2-size);
+  line-height: var(--h2-line-height);
+  font-weight: var(--h2-weight);
+  letter-spacing: var(--h2-letter-spacing);
+}
+
+h3 {
+  font-size: var(--h3-size);
+  line-height: var(--h3-line-height);
+  font-weight: var(--h3-weight);
+  letter-spacing: var(--h3-letter-spacing);
+}
+
+/* Use h3 styles for course titles by default */
+.course-card-title {
+  font-family: var(--header-font-family);
+  font-size: var(--h2-size);
+  line-height: var(--h2-line-height);
+  font-weight: var(--h2-weight);
+  letter-spacing: var(--h2-letter-spacing);
+}
+
+/* Shimmer / loading */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, rgba(0,0,0,0.06) 25%, rgba(0,0,0,0.09) 37%, rgba(0,0,0,0.06) 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: 0 0; }
+}
+
+.fade-enter {
+  opacity: 0;
+}
+.fade-enter-active {
+  opacity: 1;
+  transition: opacity 300ms ease;
+}
+.fade-exit {
+  opacity: 1;
+}
+.fade-exit-active {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+/* Custom styles for Mapbox popup */
+.mapboxgl-popup {
+  max-width: none !important;
+}
+
+.mapboxgl-popup-content {
+  padding: 0 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+}
+
+.mapboxgl-popup-close-button {
+  right: 8px !important;
+  top: 8px !important;
+  font-size: 16px !important;
+  color: #6b7280 !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-radius: 50% !important;
+  width: 24px !important;
+  height: 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.mapboxgl-popup-close-button:hover {
+  background: rgba(255, 255, 255, 1) !important;
+  color: #374151 !important;
+}
+
+.mapboxgl-popup-tip {
+  border-top-color: #ffffff !important;
+}
+
+/* Custom font class */
+.font-din {
+  font-family: 'PF DIN Comp Std', 'PF DIN Text Comp Std', Inter, sans-serif;
+  font-weight: 500;
+}
+
+/* Hide Mapbox logo for cleaner demo (remove in production) */
+.mapboxgl-ctrl-logo {
+  display: none !important;
+}
+
+/* Style the attribution to be less prominent */
+.mapboxgl-ctrl-attrib {
+  background: rgba(255, 255, 255, 0.8) !important;
+  font-size: 10px !important;
+}
+
+/* Navigation alignment improvements */
+.nav-item {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+/* Course badge styling */
+.course-badge {
+  transition: transform 0.2s ease-in-out;
+}
+
+.course-badge:hover {
+  transform: scale(1.05);
+}
+
+/* Logo styling */
+.nav-logo {
+  max-height: 32px;
+  width: auto;
+  object-fit: contain;
+} 

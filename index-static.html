@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrossFit - Courses Near You (Static Version)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        
+        .font-din {
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+        }
+        
+        .adjustLetterSpacing {
+            letter-spacing: inherit;
+        }
+        
+        /* Custom styles for CrossFit badges */
+        .crossfit-badge {
+            background: linear-gradient(135deg, #075dc6 0%, #046ed8 100%);
+        }
+    </style>
+</head>
+<body class="bg-white font-inter">
+    <!-- Notice Banner for React Version -->
+    <div class="bg-blue-600 text-white text-center py-3 px-4">
+        <p class="text-sm">
+            📍 <strong>Interactive Map Available!</strong> 
+            For the full experience with interactive Mapbox map, run: 
+            <code class="bg-blue-800 px-2 py-1 rounded">npm run dev</code> 
+            and visit <strong>http://localhost:3000</strong>
+        </p>
+    </div>
+    
+    <!-- Navigation Header -->
+    <header class="bg-black">
+        <!-- Secondary Navigation -->
+        <div class="bg-black border-b border-gray-700">
+            <div class="max-w-full px-8 py-3">
+                <div class="flex justify-end">
+                    <span class="text-gray-400 text-xs font-semibold uppercase tracking-wider">Open a CrossFit Gym</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Navigation -->
+        <div class="flex h-[76px]">
+            <!-- Logo -->
+            <div class="bg-black border-r border-gray-700 px-8 flex items-center">
+                <div class="text-white font-bold text-2xl">CrossFit</div>
+            </div>
+            
+            <!-- Navigation Items -->
+            <div class="bg-black flex-1 flex items-center justify-between px-8">
+                <nav class="flex gap-8">
+                    <div class="flex items-center gap-2 text-white font-din uppercase tracking-wider text-sm">
+                        <span>Getting Started</span>
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/>
+                        </svg>
+                    </div>
+                    <div class="flex items-center gap-2 text-white font-din uppercase tracking-wider text-sm border-b-2 border-blue-500">
+                        <span>Courses</span>
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/>
+                        </svg>
+                    </div>
+                    <div class="flex items-center gap-2 text-white font-din uppercase tracking-wider text-sm">
+                        <span>Workouts</span>
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/>
+                        </svg>
+                    </div>
+                    <div class="text-white font-din uppercase tracking-wider text-sm">Media</div>
+                    <div class="flex items-center gap-2 text-white font-din uppercase tracking-wider text-sm">
+                        <span>Games</span>
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 6H6a2 2 0 00-2 2v6a2 2 0 002 2h4m4 0a2 2 0 002-2v-6a2 2 0 00-2-2m-4 0V4a2 2 0 00-2-2H6a2 2 0 00-2 2v2m4 0h4"/>
+                        </svg>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="bg-black border border-blue-600 rounded-lg px-2 py-0.5">
+                            <span class="text-gray-300 text-xs font-semibold uppercase tracking-wider">new</span>
+                        </div>
+                        <span class="text-white font-din uppercase tracking-wider text-sm">Shop</span>
+                        <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 6H6a2 2 0 00-2 2v6a2 2 0 002 2h4m4 0a2 2 0 002-2v-6a2 2 0 00-2-2m-4 0V4a2 2 0 00-2-2H6a2 2 0 00-2 2v2m4 0h4"/>
+                        </svg>
+                    </div>
+                </nav>
+                
+                <!-- Right Actions -->
+                <div class="flex items-center gap-3">
+                    <button class="flex items-center gap-2 text-white bg-black rounded-full px-4 py-3">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"/>
+                        </svg>
+                        <span class="font-din uppercase tracking-wider text-sm">Find a Gym</span>
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/>
+                        </svg>
+                    </button>
+                    <div class="bg-gray-800 rounded-full p-2">
+                        <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/>
+                        </svg>
+                    </div>
+                    <div class="border border-white rounded-full px-6 py-2">
+                        <span class="text-white font-din uppercase tracking-wider text-sm">Login</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="flex h-screen">
+        <!-- Left Sidebar -->
+        <div class="w-[424px] min-w-[375px] max-w-[580px] flex flex-col">
+            <!-- Course Selection Tabs -->
+            <div class="bg-white border-b border-gray-300">
+                <div class="flex h-[72px]">
+                    <!-- Active Tab - Level 1 -->
+                    <div class="flex-1 bg-blue-50 border-b-2 border-blue-600 flex flex-col items-center justify-center gap-1 px-4 py-3">
+                        <div class="w-7 h-7 crossfit-badge rounded-full flex items-center justify-center">
+                            <span class="text-white text-xs font-bold">L1</span>
+                        </div>
+                        <span class="text-gray-900 text-sm font-bold">Level 1</span>
+                    </div>
+                    <!-- Inactive Tab - Level 2 -->
+                    <div class="flex-1 bg-white opacity-80 flex flex-col items-center justify-center gap-1 px-4 py-3">
+                        <div class="w-7 h-7 bg-gray-400 rounded-full flex items-center justify-center">
+                            <span class="text-white text-xs font-bold">L2</span>
+                        </div>
+                        <span class="text-gray-900 text-sm">Level 2</span>
+                    </div>
+                    <!-- Inactive Tab - Kids -->
+                    <div class="flex-1 bg-white opacity-80 flex flex-col items-center justify-center gap-1 px-4 py-3">
+                        <div class="w-7 h-7 bg-gray-400 rounded-full flex items-center justify-center">
+                            <span class="text-white text-xs font-bold">K</span>
+                        </div>
+                        <span class="text-gray-900 text-sm">Kids</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="bg-white p-4 shadow-lg rounded-bl-3xl rounded-br-3xl">
+                <div class="flex gap-4">
+                    <!-- In Person Filter -->
+                    <div class="flex-1">
+                        <div class="bg-gray-100 rounded-3xl px-4 py-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                            </svg>
+                            <span class="text-gray-900 text-sm flex-1">In Person</span>
+                            <svg class="w-3 h-3 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <!-- Location Filter -->
+                    <div class="flex-1">
+                        <div class="bg-gray-100 rounded-3xl px-4 py-3 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"/>
+                            </svg>
+                            <span class="text-gray-900 text-sm flex-1">Boulder, CO</span>
+                            <svg class="w-3 h-3 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sort Bar -->
+            <div class="px-4 py-2 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <svg class="w-3.5 h-3.5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h6a1 1 0 110 2H4a1 1 0 01-1-1zM3 16a1 1 0 011-1h4a1 1 0 110 2H4a1 1 0 01-1-1z"/>
+                    </svg>
+                    <span class="text-gray-400 text-xs font-semibold uppercase tracking-wider">Sort by:</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-gray-900 text-xs font-semibold uppercase tracking-wider">Distance away</span>
+                    <svg class="w-4 h-4 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Course Cards -->
+            <div class="flex-1 overflow-y-auto px-6">
+                <!-- Divider -->
+                <div class="border-b border-gray-200 mb-5"></div>
+                
+                <!-- Course Card 1 -->
+                <div class="flex gap-4 py-3 mb-5">
+                    <!-- Date Box -->
+                    <div class="w-[108px] h-[108px] bg-blue-600 rounded-md flex flex-col items-center justify-center text-white relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-500 to-blue-700"></div>
+                        <div class="relative z-10 text-center">
+                            <div class="text-lg font-normal tracking-widest">FEB</div>
+                            <div class="text-2xl font-semibold">8-9</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Details -->
+                    <div class="flex-1 flex flex-col gap-3">
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2">Boulder, CO</h3>
+                            <div class="text-sm text-gray-600">
+                                <span class="underline">CrossFit Roots</span>
+                                <span class="text-gray-400"> • </span>
+                                <span>4 Miles Away</span>
+                                <br />
+                                <span>English • $1,500</span>
+                            </div>
+                        </div>
+                        <button class="flex items-center gap-2 text-blue-600 font-semibold">
+                            <span>Register Now</span>
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Divider -->
+                <div class="border-b border-gray-200 mb-5"></div>
+
+                <!-- Course Card 2 -->
+                <div class="flex gap-4 py-3">
+                    <!-- Date Box -->
+                    <div class="w-[108px] h-[108px] bg-blue-600 rounded-md flex flex-col items-center justify-center text-white relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-500 to-blue-700"></div>
+                        <div class="relative z-10 text-center">
+                            <div class="text-lg font-normal tracking-widest">FEB</div>
+                            <div class="text-2xl font-semibold">18</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Details -->
+                    <div class="flex-1 flex flex-col gap-3">
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2">Denver, CO</h3>
+                            <div class="text-sm text-gray-600">
+                                <span class="underline">CrossFit LoHi</span>
+                                <span class="text-gray-400"> • </span>
+                                <span>14 Miles Away</span>
+                                <br />
+                                <span>English • $1,500</span>
+                            </div>
+                        </div>
+                        <button class="flex items-center gap-2 text-blue-600 font-semibold">
+                            <span>Register Now</span>
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Map Area - Placeholder for Interactive Map -->
+        <div class="flex-1 relative bg-gray-200 flex items-center justify-center">
+            <div class="text-center p-8">
+                <div class="bg-blue-100 border border-blue-400 rounded-lg p-6 max-w-md">
+                    <h3 class="text-xl font-semibold text-blue-800 mb-3">🗺️ Interactive Map</h3>
+                    <p class="text-blue-700 mb-4">
+                        To see the interactive Mapbox map with your courses, please run the React development server:
+                    </p>
+                    <div class="bg-blue-800 text-white rounded p-3 font-mono text-sm mb-4">
+                        npm run dev
+                    </div>
+                    <p class="text-blue-600 text-sm">
+                        Then visit <strong>http://localhost:3000</strong> for the full interactive experience with geolocation, clickable pins, and course popups.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html> 
